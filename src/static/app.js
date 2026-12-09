@@ -158,3 +158,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initialize app
   fetchActivities();
 });
+
+// Search box: filter activities by name (Issue #8)
+document.addEventListener("DOMContentLoaded", () => {
+  const searchInput = document.getElementById("activity-search");
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.toLowerCase();
+      document.querySelectorAll(".activity-card").forEach((card) => {
+        const name = card.querySelector("h4") ? card.querySelector("h4").textContent.toLowerCase() : "";
+        card.style.display = name.includes(query) ? "" : "none";
+      });
+    });
+  }
+});
